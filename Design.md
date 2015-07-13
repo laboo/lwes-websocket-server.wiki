@@ -1,5 +1,9 @@
 # Design
 
+## High Level
+
+## Details
+
 The design of the server optimizes performance by:
 
 * Creating only one listener per channel, regardless of number of clients requesting events on that channel.
