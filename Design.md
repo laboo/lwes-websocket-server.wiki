@@ -1,6 +1,6 @@
 # High Level
 
-The server sits in between two other open source projects, the [LWES Filter Listener]() and [Java-WebSocket](https://github.com/TooTallNate/Java-WebSocket).
+The server sits in between two other open source projects, the [lwes-java](https://github.com/lwes/lwes-java) for listening on the network for the LWES events and [Java-WebSocket](https://github.com/TooTallNate/Java-WebSocket) for standing up a WebSocket server.
 
 # Details
 
