@@ -1,8 +1,8 @@
-# Design
+# High Level
 
-## High Level
+The server sits in between two other open source projects, the [LWES Filter Listener]() and [Java-WebSocket](https://github.com/TooTallNate/Java-WebSocket).
 
-## Details
+# Details
 
 The design of the server optimizes performance by:
 
