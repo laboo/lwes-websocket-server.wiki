@@ -2,6 +2,8 @@
 
 The server sits in between two other open source projects, the [lwes-java](https://github.com/lwes/lwes-java) for listening on the network for the LWES events and [Java-WebSocket](https://github.com/TooTallNate/Java-WebSocket) for standing up a WebSocket server.
 
+[[https://cloud.githubusercontent.com/assets/424063/8767400/85f00398-2e10-11e5-9564-a02c7bafd254.png|width=500px]]
+
 # Details
 
 The design of the server optimizes performance by:
