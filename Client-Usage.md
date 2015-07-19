@@ -22,7 +22,7 @@ The config must be a valid JSON object, and must conform to the specification in
 |batchSize|int|false|100|The number of LWES events to send in each response.|
 |maxSecs|int|false|60|Max number of seconds to wait before sending a response.|
 |requests|JSON object|true||LWES event names and attributes to return.|
-|filters|JSON object|false||Filters which each event must match.|
+|filters|JSON object|false|[]|Filters which each event must match.|
 
 #### Request Object
 
