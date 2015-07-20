@@ -26,6 +26,24 @@ The config must be a valid JSON object, and must conform to the specification in
 
 #### Request Object
 
+The request object is a map from strings to arrays of strings. The keys are LWES event names, and value array contains names of attributes. For example:
+
+```
+{'Search': ['term','lat','lon'], 'Ad': ['text'] }
+```
+This signifies that all LWES events on the channel with names "Search" or "Ad" should be returned, but with only the attributes listed for each name. For example, there may be 50 different attributes in any give "Search" event, but only the "term", "lat" and "lon" attributes are returned.
+
+Names and attributes must exactly match their counterparts in the LWES event, with two exceptions.The name in the config can be the empty string (""), which represents all names. Similarly, the attribution array can be an empty array ([]), which represents all attributes.
+
+### The Filters Object (incomplete)
+
+The filters object is an array of filter objects. Each filter object must contain three attributes: 'name', 'attribute' and 'value'. "name" and "value" are (Java) regular expressions. "attribute" is just a string. Here's an example of the ```filters``` value that contains two filter objects:
+
+```
+'filters' : [{'name' : 'Search', 'attribute' : 'count', 'value' : '^.*9$'},
+             {'name' : '.*', 'attribute' : '', 'value' : '^.*9$'}
+],
+```
 
 
 
