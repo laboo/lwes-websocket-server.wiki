@@ -1,4 +1,4 @@
-Rather just see examples? Go straight to [the Client Examples page|.
+Rather just see examples? Go straight to [the Client Examples page](../Client-Examples.md)
 
 ## Lifecyle
 ### Connect
