@@ -1,3 +1,5 @@
+Rather just see examples? Go straight to [the Client Examples page|.
+
 ## Lifecyle
 ### Connect
 
@@ -40,10 +42,12 @@ Names and attributes must exactly match their counterparts in the LWES event, wi
 The filters object is an array of filter objects. Each filter object must contain three attributes: 'name', 'attribute' and 'value'. "name" and "value" are (Java) regular expressions. "attribute" is just a string. Here's an example of the ```filters``` value that contains two filter objects:
 
 ```
-'filters' : [{'name' : 'Search', 'attribute' : 'count', 'value' : '^.*9$'},
-             {'name' : '.*', 'attribute' : '', 'value' : '^.*9$'}
+'filters' : [{'name' : '.*', 'attribute' : 'count', 'value' : '^.*9$'},
+             {'name' : '.*', 'attribute' : 'eid', 'value' : '.*'}
 ],
 ```
+The first filter restricts to only events which have a 'count' attribute value ending in the digit '9'. The second filter restricts to those containing an 'eid' attribute. Each event must pass *all* filters, so an event containing ```count: 29``` but no 'eid' attribute would be filtered out.
+
 
 
 
