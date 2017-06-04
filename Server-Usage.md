@@ -11,9 +11,22 @@ usage: Main
 
 The server options are pretty self-explanatory, I hope. The defaults are in parentheses. A few comments.
 
-### -emit
+### -e
 The events that are output when this flag is set come once a second. The event names are "Ad", "Search" and "Click". Connect with a client that asks for all messages and attributes and you can see the details.
 
 ### -l and -m
-Most of the logging is hard-coded. It logs into the current directory with a rolling file appender. By default at log level WARN and 5MB files before rollover. You can change these with the flags.
+Most of the logging options are hard-coded. The server logs to stdout and into a file named ```lwesws.log``` in the current directory using a rolling file appender. By default at log level WARN and 5MB files before rollover. You can change these two options with the flags.
+
+#### Getting a server running
+```
+> git clone https://github.com/laboo/lwes-websocket-server.git
+> cd lwes-websocket-server
+> ./gradlew clean shadowJar
+> java -jar build/lib/lwes-websocket-server-0.3.2-all.jar -e -l DEBUG
+```
+That will start the server on localhost:8777 with events being emitted every second. You can see those events by running either of the clients in another terminal window. Here's how to start the Java client.
+
+```
+> java -cp build/lib/lwes-websocket-server-0.3.2-all.jar com.github.laboo.lwes.client/WSClient
+```
 
