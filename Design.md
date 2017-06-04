@@ -48,7 +48,7 @@ Now let's say a second client connects with the same config, except that the ```
  "requests": { "Search" : ["term", "lat", "lon"] }
 }
 ```
-A new ```Connection``` object gets created, but the ```ClientConfig``` object is the same, and thus shared (see ```ClientConfig.equals()```):
+A new ```Connection``` object gets created, but the ```ClientConfig``` object is the same, and thus shared (see [ClientConfig.equals()](../blob/master/src/main/java/com/github/laboo/lwes/websocketserver/ClientConfig.java)):
 
 [[https://cloud.githubusercontent.com/assets/424063/8767803/5c1713ec-2e1d-11e5-8a30-dd9ab6acad8c.png|width=250px]]
 
