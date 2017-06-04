@@ -1,6 +1,8 @@
 #### 
 Full client code for [JavaScript](../blob/master/src/main/js/client.js) and [Java](../blob/master/src/main/java/com/github/laboo/lwes/client/WSClient.java).
+
 ---
+
 |Object|Description|Notes|
 |---|---|---|
 | ```{ "batchSize": 1, "requests": {"",[]}}``` | Send all events, with all attributes, as they arrive.| <sup>[0](#channel)</sup> <sup>[1](#reqkey)</sup> <sup>[2](#reqvalue)</sup>  <sup>[3](#defmaxsecs)</sup>|
