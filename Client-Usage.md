@@ -7,7 +7,7 @@ Connecting is just the normal WebSocket connection protocol. By default, the ser
 
 ### Send Config
 
-After the connection is established, the server expects to receive one, and only one, message, which contains a JSON object called the config.  See the config details below.
+After the connection is established, the server expects to receive one, and only one, message, which contains a JSON object called the config.  See the config details below. Example configs [here](../wiki/Client-Examples).
 
 ### Read Data
 
