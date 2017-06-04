@@ -1,6 +1,6 @@
 # High Level
 
-The server sits on top of the [lwes-java](https://github.com/lwes/lwes-java) for listening on the network for the LWES events. (No longer uses [Java-WebSocket](https://github.com/TooTallNate/Java-WebSocket). Switched to [tyrus/grizzly](https://github.com/tyrus-project/tyrus).)
+The server sits atop the [lwes-java](https://github.com/laboo/lwes-java) library for listening on the network for LWES events, and sits beneath the [tyrus](https://github.com/tyrus-project/tyrus) library for its WebSocket support. (No longer uses [Java-WebSocket](https://github.com/TooTallNate/Java-WebSocket)).
 
 [[https://cloud.githubusercontent.com/assets/424063/8767400/85f00398-2e10-11e5-9564-a02c7bafd254.png|width=400px]]
 
@@ -11,7 +11,7 @@ The design of the server optimizes performance by:
 * Creating only one listener per channel, regardless of number of clients requesting events on that channel.
 * Processing events on a per client configuration (not per client) basis. So if multiple instances of the same client specify the same configuration, each event is only processed once for the entire set of clients.
 
-The client configurations are stored in a [persistent] (https://pcollections.org/) map. As each client comes and goes, each running in it's own thread, the map is updated without affecting other threads using the map.
+The client configurations are stored in a [persistent](https://pcollections.org/) map. As each client comes and goes, each running in its own thread, the map is updated without affecting other threads using the map.
 
 ## Walkthrough
 
@@ -36,7 +36,7 @@ This get inserted into the ```ConfigMap``` as the ```CC1``` in the diagram below
 
 The ```ConfigMap``` key, ```224.0.0.69:9191Search```, is the "channel" (ip:port) concatenated with LWES event name, ```Search```. the ```C1``` object is a Connection object which contains a thread for delivering the events back to the Client over the WebSocket.
 
-How is this map used? When an LWES event with the name ```Search``` comes in on ```224.0.0.69:9191```, ```CC1``` is checked, and an ```Event``` object containing the values for ```term```, ```lat``` and ```lon``` is enqueued on ```C1```. When either the ```batchSize``` or ```maxSecs``` thresholds are reached, all the enqueued ```Event```s are sent over the WebSocket to the client.
+How is this map used? When an LWES event with the name ```Search``` comes in on ```224.0.0.69:9191```, ```CC1``` is checked, and an ```Event``` object containing the values for ```term```, ```lat``` and ```lon``` is enqueued on ```C1```. When either the ```batchSize``` or ```maxSecs``` thresholds are reached, all the  ```Event```s enqueued on ```C1``` are sent over the WebSocket to the client.
 
 Now let's say a second client connects with the same config, except that the ```batchSize``` and ```maxSecs``` values are different:
 
