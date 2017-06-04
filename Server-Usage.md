@@ -24,7 +24,7 @@ Most of the logging options are hard-coded. The server logs to stdout and into a
 > ./gradlew clean shadowJar
 > java -jar build/lib/lwes-websocket-server-0.3.2-all.jar -e -l DEBUG
 ```
-That will start the server on localhost:8777 with events being emitted every second. You can see those events by running either of the clients in another terminal window. Here's how to start the Java client.
+That will start the server on localhost:8887 with events being emitted every second. You can see those events by running either of the clients in another terminal window. Here's how to start the Java client.
 
 ```
 > java -cp build/lib/lwes-websocket-server-0.3.2-all.jar com.github.laboo.lwes.client/WSClient
