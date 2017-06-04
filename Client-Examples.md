@@ -1,5 +1,5 @@
 #### 
-Full client code for [JavaScript](../tree/master/src/main/js/client.js)
+Full client code for [JavaScript](../blob/master/src/main/js/client.js) and [Java](../blob/master/src/main/java/com/github/laboo/lwes/client/WSClient.java).
 
 |Object|Description|Notes|
 |---|---|---|
