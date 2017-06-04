@@ -1,5 +1,5 @@
 #### 
-Full client code for [JavaScript](../src/main/js/client.js)
+Full client code for [JavaScript](../tree/master/src/main/js/client.js)
 
 |Object|Description|Notes|
 |---|---|---|
